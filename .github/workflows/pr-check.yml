@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GH_REVIEW_TOKEN }}
+      DEPLOY_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +26,7 @@ jobs:
           BRANCH: ${{ github.head_ref }}
         run: |
           echo "Checking branch: $BRANCH"
+          echo "Testing token: $GH_TOKEN an $DEPLOY_TOKEN"
 
           # Enforce branch naming: feature/*, fix/*, chore/*
           if [[ ! "$BRANCH" =~ ^(feature|fix|chore|dependabot)/ ]]; then
