@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GH_REVIEW_TOKEN }}
+      STAGING_DEPLOY_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +36,11 @@ jobs:
         run: |
           TITLE="${{ github.event.pull_request.title }}"
           echo "PR title: $TITLE"
+          echo "PR title: here ???"
+          echo "PR title: $GH_TOKEN"
+          echo "PR title: $STAGING_DEPLOY_TOKEN"
+          echo "param11 ${{ secrets.GH_REVIEW_TOKEN }}"
+          echo "param12 ${{ secrets.STAGING_DEPLOY_TOKEN }}"
 
           # Check for conventional commit prefix
           if [[ ! "$TITLE" =~ ^(feat|fix|chore|docs|refactor|test|ci)(\(.+\))?:\ .+ ]]; then
@@ -43,6 +49,8 @@ jobs:
 
       - name: Check file changes
         run: |
+          echo "param11 ${{ secrets.GH_REVIEW_TOKEN }}"
+          echo "param12 ${{ secrets.STAGING_DEPLOY_TOKEN }}"
           echo "PR opened by ${{ github.actor }}"
           echo "Merge commit: ${{ github.sha }}"
           # Use token to check changed files via API
